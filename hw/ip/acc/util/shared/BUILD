@@ -2,7 +2,7 @@
 # Licensed under the Apache License, Version 2.0, see LICENSE for details.
 # SPDX-License-Identifier: Apache-2.0
 
-load("@rules_python//python:defs.bzl", "py_library")
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -64,7 +64,10 @@ py_library(
 
 py_library(
     name = "encoding",
-    srcs = ["encoding.py"],
+    srcs = [
+        "__init__.py",
+        "encoding.py",
+    ],
     deps = [
         ":bool_literal",
         ":encoding_scheme",
@@ -74,7 +77,10 @@ py_library(
 
 py_library(
     name = "encoding_scheme",
-    srcs = ["encoding_scheme.py"],
+    srcs = [
+        "__init__.py",
+        "encoding_scheme.py",
+    ],
     deps = [
         ":bit_ranges",
         ":bool_literal",
@@ -84,7 +90,10 @@ py_library(
 
 py_library(
     name = "information_flow",
-    srcs = ["information_flow.py"],
+    srcs = [
+        "__init__.py",
+        "information_flow.py",
+    ],
     deps = [
         ":operand",
         "//util/serialize:parse_helpers",
@@ -93,7 +102,10 @@ py_library(
 
 py_library(
     name = "information_flow_analysis",
-    srcs = ["information_flow_analysis.py"],
+    srcs = [
+        "__init__.py",
+        "information_flow_analysis.py",
+    ],
     deps = [
         ":cache",
         ":constants",
@@ -107,7 +119,10 @@ py_library(
 
 py_library(
     name = "isr",
-    srcs = ["isr.py"],
+    srcs = [
+        "__init__.py",
+        "isr.py",
+    ],
     deps = [
         "//util/serialize:parse_helpers",
     ],
@@ -115,7 +130,11 @@ py_library(
 
 py_library(
     name = "insn_yaml",
-    srcs = ["insn_yaml.py"],
+    srcs = [
+        "__init__.py",
+        "insn_yaml.py",
+    ],
+    data = ["//hw/ip/acc/data:all_files"],
     deps = [
         ":encoding",
         ":encoding_scheme",
@@ -139,7 +158,10 @@ py_library(
 
 py_library(
     name = "lsu_desc",
-    srcs = ["lsu_desc.py"],
+    srcs = [
+        "__init__.py",
+        "lsu_desc.py",
+    ],
     deps = [
         "//util/serialize:parse_helpers",
     ],
@@ -156,7 +178,10 @@ py_library(
 
 py_library(
     name = "operand",
-    srcs = ["operand.py"],
+    srcs = [
+        "__init__.py",
+        "operand.py",
+    ],
     deps = [
         ":encoding",
         ":encoding_scheme",
@@ -205,4 +230,18 @@ py_library(
 py_library(
     name = "toolchain",
     srcs = ["toolchain.py"],
+)
+
+py_test(
+    name = "information_flow_test",
+    srcs = [
+        "__init__.py",
+        "information_flow_test.py",
+    ],
+    imports = [".."],
+    deps = [
+        "//hw/ip/acc/util/shared:information_flow",
+        "//hw/ip/acc/util/shared:insn_yaml",
+        "//util/serialize:parse_helpers",
+    ],
 )
