@@ -1,6 +1,8 @@
-Handwritten Reference Implementations
-=====================================
+# Handwritten ACC implementations
 
-This folder contains handwritten assembly that has been replaced by verified
-implementations. The code here is not used directly, but may be helpful in
-cross-referencing to understand the verified code.
+The [UOV implementation](uov/README.md) uses handwritten assembly for key generation,
+signing, and verification. Its simulator tests and hardware tests use the code in this
+directory. See the [project README](../../../../README.md) for setup and test commands.
+
+Pavona also keeps older reference code here, including `rsa_verify_3072.s`, for comparison
+with the verified implementations.

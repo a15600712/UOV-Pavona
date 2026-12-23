@@ -1,4 +1,5 @@
 // Copyright lowRISC contributors (OpenTitan project).
+// Copyright zeroRISC Inc.
 // Licensed under the Apache License, Version 2.0, see LICENSE for details.
 // SPDX-License-Identifier: Apache-2.0
 pub mod aes_commands;
@@ -16,3 +17,4 @@ pub mod mldsa_commands;
 pub mod mlkem_commands;
 pub mod rsa_commands;
 pub mod sphincsplus_commands;
+pub mod uov_commands;

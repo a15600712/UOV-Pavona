@@ -1,4 +1,5 @@
 # Copyright lowRISC contributors (OpenTitan project).
+# Copyright zeroRISC Inc.
 # Licensed under the Apache License, Version 2.0, see LICENSE for details.
 # SPDX-License-Identifier: Apache-2.0
 
@@ -107,6 +108,13 @@ cc_library(
     name = "mldsa_commands",
     srcs = ["mldsa_commands.c"],
     hdrs = ["mldsa_commands.h"],
+    deps = ["//sw/device/lib/ujson"],
+)
+
+cc_library(
+    name = "uov_commands",
+    srcs = ["uov_commands.c"],
+    hdrs = ["uov_commands.h"],
     deps = ["//sw/device/lib/ujson"],
 )
 

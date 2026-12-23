@@ -1,4 +1,5 @@
 # Copyright lowRISC contributors (OpenTitan project).
+# Copyright zeroRISC Inc.
 # Licensed under the Apache License, Version 2.0, see LICENSE for details.
 # SPDX-License-Identifier: Apache-2.0
 
@@ -27,4 +28,5 @@ exports_files([
     "mlkem_schema.json",
     "rsa_schema.json",
     "sphincsplus_schema.json",
+    "uov_schema.json",
 ])

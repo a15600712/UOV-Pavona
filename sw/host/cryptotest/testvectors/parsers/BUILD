@@ -1,4 +1,5 @@
 # Copyright lowRISC contributors (OpenTitan project).
+# Copyright zeroRISC Inc.
 # Licensed under the Apache License, Version 2.0, see LICENSE for details.
 # SPDX-License-Identifier: Apache-2.0
 
@@ -226,6 +227,14 @@ py_binary(
 py_binary(
     name = "wycheproof_mlkem_parser",
     srcs = ["wycheproof_mlkem_parser.py"],
+    deps = [
+        requirement("jsonschema"),
+    ],
+)
+
+py_binary(
+    name = "pqov_kat_parser",
+    srcs = ["pqov_kat_parser.py"],
     deps = [
         requirement("jsonschema"),
     ],

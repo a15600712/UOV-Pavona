@@ -1,4 +1,5 @@
 # Copyright lowRISC contributors (OpenTitan project).
+# Copyright zeroRISC Inc.
 # Licensed under the Apache License, Version 2.0, see LICENSE for details.
 # SPDX-License-Identifier: Apache-2.0
 
@@ -155,6 +156,7 @@ py_library(
         ":ext_regs",
         ":flags",
         ":gpr",
+        ":kmac",
         ":loop",
         ":reg",
         ":trace",
@@ -181,10 +183,17 @@ py_library(
 )
 
 py_library(
+    name = "kmac",
+    srcs = ["kmac.py"],
+    deps = [requirement("pycryptodome")],
+)
+
+py_library(
     name = "wsr",
     srcs = ["wsr.py"],
     deps = [
         ":ext_regs",
+        ":kmac",
         ":trace",
         requirement("pycryptodome"),
     ],

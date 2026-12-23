@@ -1,0 +1,5 @@
+# Copyright zeroRISC Inc.
+# Licensed under the Apache License, Version 2.0, see LICENSE for details.
+# SPDX-License-Identifier: Apache-2.0
+
+# Branches check_const_time.py may report for ov-Ip-keygen_stream_bngfonly: none.
